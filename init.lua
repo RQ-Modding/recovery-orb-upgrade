@@ -4,7 +4,7 @@
 rq.log("Recovery Spring: Lua heal policy (1+2 full; 3→控え @ 30% HP)")
 
 if not rq.orb.install() then
-  error("recovery-orb-upgrade: rq.orb.install failed (see mods/rqmod.log)")
+  error("recovery-orb-upgrade: rq.orb.install failed (see logs/rqmod.log)")
 end
 
 rq.orb.on_heal(function()
