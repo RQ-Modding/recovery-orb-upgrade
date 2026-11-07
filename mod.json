@@ -1,4 +1,5 @@
 {
+  "$schema": "https://rq-modding.github.io/rq-modding-docs/schemas/mod.schema.json",
   "id": "recovery-orb-upgrade",
   "name": "Recovery Orb Upgrade",
   "author": "Magnum Mods",

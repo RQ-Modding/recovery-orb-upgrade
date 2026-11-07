@@ -1,38 +1,46 @@
-# recovery-orb-upgrade
+# Recovery Orb Upgrade
 
-Blue dungeon **Recovery Spring** (`回復の泉`, object 203): Lua owns who/how much to heal. Engine only wraps the vanilla `ＰＴＡ体力回復` call site and exposes roster/HP APIs. Carolie +1 / flash / tile clear stay vanilla after `on_heal`.
+The blue **Recovery Spring** in dungeons heals your whole team, not only the party on the field, and
+brings back fallen members at 30% HP.
 
-| Vanilla | This mod (Lua) |
+## What it changes
+
+| In the game | With this mod |
 | --- | --- |
-| Full HP for living PTA only | Full HP for `登録状態` **1** + **2** |
-| Spent (`登録状態` 3) ignored | Revive → **控え** @ **30% HP** (min 1) |
+| Full HP for the living members of the party on the field | Full HP for the party on the field **and** the reserves |
+| Fallen members are left out | Fallen members come back as reserves, at **30%** of their HP (at least 1) |
 
-## API
+Carolie's skill bonus, the flash and the spring's tile clearing work as in the game.
+
+## Keys and settings
+
+None.
+
+## Saves
+
+Nothing beyond the HP the spring restores.
+
+## Install
+
+Needs [RQ MOD](https://github.com/RQ-Modding/RQ-Mod) with loader **0.2.0** or newer. Extract the
+release zip into the game's `mods` folder, so that you have `mods/recovery-orb-upgrade/mod.json`.
+
+## How it works
+
+The engine wraps the spring's heal call (`ＰＴＡ体力回復` in `回復の泉処理`, object 203) and asks Lua
+who to heal:
 
 ```lua
 rq.orb.install()
 rq.orb.on_heal(function()
   for _, m in ipairs(rq.orb.roster()) do
-    -- m = { iic, state, hp, max_hp }
+    -- m = { iic, state, hp, max_hp }; state is 登録状態: 1 field, 2 reserve, 3 fallen
   end
 end)
-rq.orb.full_heal(iic)
-rq.orb.set_state(iic, state)   -- 登録状態
-rq.orb.set_status(iic, status) -- 状態変化
-rq.orb.set_hp(iic, hp)
-rq.orb.get_hp(iic) / rq.orb.get_max_hp(iic) / rq.orb.get_state(iic)
-rq.orb.roster([state])         -- optional filter by 登録状態
 ```
 
-No `on_heal` → engine falls back to vanilla PTA heal.
+With no `on_heal`, the engine heals as the game does.
 
-## Needs
+## License
 
-1. Fork with `rq.orb.*` (install + on_heal + roster/HP)
-2. `rqmod\apply.ps1` → Magnum Mods only
-
-Local-only git. No remote.
-
-## Test
-
-Dungeon with bench + spent ally → spring → PTA+控え full; spent at 30% on bench; tile clears; Carolie +1 only if in living PTA. Log: `[recovery-orb-upgrade] spring heal: …`.
+MIT, see [LICENSE](LICENSE).
