@@ -3,7 +3,7 @@
   "id": "recovery-orb-upgrade",
   "name": "Recovery Orb Upgrade",
   "author": "Moru Zerinho6",
-  "version": "1.0.0",
-  "loader": "0.2.0",
+  "version": "1.0.1",
+  "loader": "2.35.0",
   "priority": 0
 }

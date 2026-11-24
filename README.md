@@ -22,7 +22,7 @@ Nothing beyond the HP the spring restores.
 
 ## Install
 
-Needs [RQ MOD](https://github.com/RQ-Modding/RQ-Mod) with loader **0.2.0** or newer. Extract the
+Needs [RQ MOD](https://github.com/RQ-Modding/RQ-Mod) with loader **2.35.0** or newer. Extract the
 release zip into the game's `mods` folder, so that you have `mods/recovery-orb-upgrade/mod.json`.
 
 ## How it works
@@ -31,10 +31,9 @@ The engine wraps the spring's heal call (`ＰＴＡ体力回復` in `回復の�
 who to heal:
 
 ```lua
-rq.orb.install()
 rq.orb.on_heal(function()
-  for _, m in ipairs(rq.orb.roster()) do
-    -- m = { iic, state, hp, max_hp }; state is 登録状態: 1 field, 2 reserve, 3 fallen
+  for _, m in ipairs(rq.party.roster()) do
+    -- m = { iic, state, hp, hp_max, status }; state is 登録状態: 1 field, 2 reserve, 3 fallen
   end
 end)
 ```
